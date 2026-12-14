@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1764A8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RA Compliance">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>RA compliance report</title>
+<meta name="claude:search" content="A phone-friendly form that builds a Woh Hup risk assessment compliance inspection report as a Word file. Add toolbox talk photos, pick the inspection date and the RA serial number with the inspected sub-item, then download or share the four-part report with the RA excerpt highlighted. Also called RA compliance inspection generator.">
+<style>
+:root{
+  --ink:#14202b; --ink-2:#4a5a66; --paper:#eef1ef; --card:#ffffff; --line:#c5cecb;
+  --blue:#1764a8; --blue-d:#0f4c84; --hivis:#f5c400; --green:#1f7a4d; --red:#b3261e;
+  --r:10px;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.4 "Avenir Next","Segoe UI",Roboto,system-ui,-apple-system,sans-serif;
+  padding-bottom:env(safe-area-inset-bottom,0)}
+.banner{background:#fff;border-bottom:1px solid var(--line);padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0))}
+.banner img{display:block;width:100%;max-width:640px;margin:0 auto;height:auto}
+main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+.titlebar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:4px 0 6px}
+h1{margin:0;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+h2{margin:26px 0 10px;font-size:18px;font-weight:800}
+.sub{margin:0 0 14px;color:var(--ink-2);font-size:14px}
+.link{background:none;border:0;color:var(--blue);font:inherit;font-weight:700;padding:10px 0 10px 10px;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.fld{display:block;margin:12px 0 0;font-weight:700;font-size:14px;color:var(--ink-2)}
+.fld:first-child{margin-top:0}
+input[type=text],input[type=date],input[type=search]{
+  display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;font-weight:500;color:var(--ink);
+  background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:12px;min-height:48px}
+input:focus-visible,button:focus-visible,.shot:focus-within,.sublist label:focus-within,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fine{color:var(--ink-2);font-size:13.5px;margin:8px 2px 0}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shot{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:3/4;
+  border:2px dashed var(--line);border-radius:8px;background:#f6f8f7;overflow:hidden;cursor:pointer;text-align:center}
+.shot.has{border-style:solid;border-color:var(--ink);background:#10171d;cursor:default}
+.shot img{width:100%;height:100%;object-fit:contain;display:block}
+.shot .ph{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;color:var(--ink-2)}
+.shot .ph b{font-size:17px;color:var(--ink)}
+.shot .ph small{font-size:12.5px}
+.shot input{position:absolute;width:1px;height:1px;opacity:0}
+.shot .tag{position:absolute;left:6px;top:6px;background:rgba(10,18,26,.78);color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px}
+.shot .x{position:absolute;right:4px;top:4px;width:34px;height:34px;border-radius:8px;border:0;background:rgba(10,18,26,.78);color:#fff;font-size:16px;cursor:pointer}
+.chip{font-size:12.5px;font-weight:800;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.chip.todo{background:#e3e8e6;color:var(--ink)}
+.chip.done{background:var(--green);color:#fff}
+.groups{margin-top:10px;max-height:330px;overflow:auto;border:1.5px solid var(--line);border-radius:8px}
+.groups button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--ink);background:#fff;border:0;border-bottom:1px solid #e3e8e6;padding:11px 12px;cursor:pointer;min-height:48px}
+.groups button[aria-pressed=true]{background:#e6eff8;box-shadow:inset 4px 0 var(--blue)}
+.groups .sn{font-weight:800;color:var(--blue);min-width:2.6em}
+.groups small{display:block;color:var(--ink-2);font-size:13px}
+.empty{padding:12px;color:var(--ink-2)}
+.picked{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.picked .chip{margin-left:auto}
+.sublist label{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1.5px solid var(--line);border-radius:8px;margin-top:8px;cursor:pointer;background:#fff}
+.sublist label.on{background:var(--hivis);border-color:#b89300;color:#2a2200}
+.sublist input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
+.sublist small{display:block;color:var(--ink-2);font-size:13px}
+.sublist label.on small{color:#4a3d00}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:var(--r);
+  border:2px solid var(--blue);font:inherit;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:active{background:var(--blue-d)}
+.btn.ghost{background:#fff;color:var(--blue)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.stack{display:grid;gap:10px}
+#msg{margin:12px 0 0;padding:12px 14px;border-radius:var(--r);background:#fdecea;border:1.5px solid var(--red);color:#5c110c;font-weight:600}
+#msg ul{margin:6px 0 0;padding-left:20px}
+#msg[hidden],#done[hidden]{display:none}
+#done{margin-top:14px;padding:14px;border-radius:var(--r);background:#e7f4ec;border:1.5px solid var(--green)}
+#done p{margin:0 0 12px;font-weight:700;word-break:break-word}
+</style>
+</head>
+<body>
+<div class="banner"><img src="hdr.png" alt="Jangho Curtain Wall Singapore Pte. Ltd."></div>
+<main>
+  <div class="titlebar">
+    <h1>RA compliance report</h1>
+    <button class="link" id="newReport" type="button">New report</button>
+  </div>
+  <p class="sub" id="rainfo">Loading the RA…</p>
+
+  <section class="card">
+    <label class="fld">Date of inspection
+      <input type="date" id="date"></label>
+    <p class="fine" id="datehint">Fills in from the first photo. Change it if needed.</p>
+  </section>
+
+  <h2>Toolbox talk photos</h2>
+  <section class="card">
+    <div class="photos" id="photos"></div>
+    <p class="fine">Up to 6 photos. No attendance sheet needed.</p>
+  </section>
+
+  <h2>RA S/n</h2>
+  <section class="card">
+    <label class="fld">Search the RA
+      <input type="search" id="q" placeholder="S/n, activity or hazard, e.g. 22 or floor crane" autocomplete="off"></label>
+    <div class="groups" id="groups"><div class="empty">Loading…</div></div>
+    <p class="fine">Only this S/n goes into the RA excerpt, with all its sub-items.</p>
+  </section>
+
+  <h2>Sub-item inspected</h2>
+  <section class="card" id="subcard">
+    <div class="empty" style="padding:0">Choose an S/n first.</div>
+  </section>
+
+  <h2>Title</h2>
+  <section class="card">
+    <label class="fld">Title of Risk Assessment (on the form)
+      <input type="text" id="title"></label>
+    <label class="fld">Short name (for the file name)
+      <input type="text" id="label" placeholder="e.g. Floor crane operations"></label>
+    <p class="fine" id="fname"></p>
+  </section>
+
+  <div id="msg" role="alert" hidden></div>
+
+  <div class="stack" style="margin-top:14px">
+    <button class="btn primary" id="make" type="button">Create Word report</button>
+  </div>
+  <p class="fine">Left blank for hand fill: inspection team, time, compliance ticks and worker interviewed.</p>
+
+  <div id="done" hidden>
+    <p id="doneTxt"></p>
+    <div class="stack">
+      <button class="btn primary" id="share" type="button" hidden>Share</button>
+      <button class="btn ghost" id="dl" type="button">Download Word file</button>
+    </div>
+    <p class="fine" style="margin-top:10px">Save it in Desktop\NPP DAILY REPORTS\RA COMPLIANCE.</p>
+  </div>
+</main>
+<script src="lib/docx-9.7.1.iife.js"></script>
+<script src="lib/ra-build.js"></script>
+<script>
+(() => {
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const one = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+const pad = (n) => String(n).padStart(2, '0');
+const isoLocal = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const dmy = (iso) => { const [y, m, d] = iso.split('-'); return `${d}/${m}/${y}`; };
+const MAXP = 6;
+const st = { header: null, rows: {}, groups: [], gid: null, hl: new Set(), photos: [], titleTouched: false, dateAuto: true };
+let out = null, downloads = null;
+if (window.claude && claude.use) claude.use('downloads').then((d) => { downloads = d; }).catch(() => {});
+const reset = () => { out = null; $('#done').hidden = true; };
+
+// ---------- RA data ----------
+fetch('data/ra-rev14.json').then((r) => r.text()).then((txt) => {
+  const arr = JSON.parse(txt);
+  st.header = arr[0].header;
+  const g = new Map();
+  for (const r of arr.slice(1)) {
+    st.rows[r.A] = r;
+    const n = r.A.replace(/[a-z]+$/i, '');
+    if (!g.has(n)) g.set(n, []);
+    g.get(n).push(r.A);
+  }
+  st.groups = [...g].map(([n, ids]) => ({ n, ids, act: one(st.rows[ids[0]].B), text: (n + ' ' + ids.map((i) => st.rows[i].B + ' ' + st.rows[i].D).join(' ')).toLowerCase() }));
+  $('#rainfo').textContent = `${st.header.docRev}, last review ${st.header.review}. Builds the Woh Hup set: Form 71, RA excerpt, photos, Form 38.`;
+  renderGroups(); renderFname();
+}).catch(() => { $('#rainfo').textContent = 'The RA could not load. Check your connection and reload.'; });
+
+function renderGroups() {
+  const q = $('#q').value.trim().toLowerCase();
+  const terms = q.split(/\s+/).filter(Boolean);
+  const list = st.groups.filter((g) => !terms.length || (/^\d+$/.test(q) ? g.n.startsWith(q) : terms.every((t) => g.text.includes(t))));
+  $('#groups').innerHTML = list.length ? list.map((g) => `<button type="button" data-g="${esc(g.n)}" aria-pressed="${g.n === st.gid}"><span class="sn">${esc(g.n)}</span><span>${esc(g.act)}<small>${esc(g.ids.join(', '))}</small></span></button>`).join('') : '<div class="empty">No S/n matches.</div>';
+}
+function renderSubs() {
+  const g = st.groups.find((x) => x.n === st.gid);
+  if (!g) { $('#subcard').innerHTML = '<div class="empty" style="padding:0">Choose an S/n first.</div>'; return; }
+  const n = g.ids.filter((i) => st.hl.has(i)).length;
+  $('#subcard').innerHTML = `<div class="picked"><strong>S/N ${esc(g.ids.length > 1 ? g.ids[0] + '–' + g.ids[g.ids.length - 1] : g.ids[0])}</strong><span class="chip ${n ? 'done' : 'todo'}">${n ? n + ' highlighted' : 'Tick one'}</span></div>
+  <div class="sublist">${g.ids.map((id) => { const r = st.rows[id]; const on = st.hl.has(id); return `<label class="${on ? 'on' : ''}"><input type="checkbox" data-id="${esc(id)}" ${on ? 'checked' : ''}><span><strong>${esc(id)}</strong> ${esc(one(r.D))}<small>${esc(one(r.B))}</small></span></label>`; }).join('')}</div>
+  <p class="fine">The ticked row is highlighted yellow in the RA excerpt.</p>`;
+}
+function fileName() {
+  const d = $('#date').value; const lab = (one($('#label').value) || one($('#title').value)).replace(/[\\/:*?"<>|]+/g, '-');
+  return `RA Compliance Inspection - ${d ? dmy(d).replace(/\//g, '.') : 'DD.MM.YYYY'} - ${lab || 'Title'}.docx`;
+}
+function renderFname() { $('#fname').textContent = 'File: ' + fileName(); }
+
+// ---------- photos ----------
+function renderPhotos() {
+  const cells = st.photos.map((p, i) => `<div class="shot has"><img src="${p.url}" alt="Photo ${i + 1}"><span class="tag">${i + 1}</span><button class="x" type="button" data-rm="${i}" aria-label="Remove photo ${i + 1}">✕</button></div>`);
+  if (st.photos.length < MAXP) cells.push(`<label class="shot"><input type="file" id="files" accept="image/*" multiple><span class="ph"><b>Add photo</b><small>Camera or gallery</small></span></label>`);
+  $('#photos').innerHTML = cells.join('');
+}
+function exifDate(buf) {
+  const s = new TextDecoder('latin1').decode(new Uint8Array(buf, 0, Math.min(buf.byteLength, 131072)));
+  const m = s.match(/(20\d\d):(\d\d):(\d\d) \d\d:\d\d:\d\d/);
+  return m ? `${m[1]}-${m[2]}-${m[3]}` : null;
+}
+async function prep(file) {
+  const raw = await file.arrayBuffer();
+  const ex = exifDate(raw);
+  let bmp;
+  try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+  catch { bmp = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); }); }
+  const sc = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const w = Math.round(bmp.width * sc), h = Math.round(bmp.height * sc);
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(bmp, 0, 0, w, h);
+  const blob = await new Promise((r) => cv.toBlob(r, 'image/jpeg', 0.85));
+  return { data: new Uint8Array(await blob.arrayBuffer()), w, h, url: URL.createObjectURL(blob), when: ex || isoLocal(new Date(file.lastModified || Date.now())), src: ex ? 'photo timestamp' : 'file date' };
+}
+async function addFiles(list) {
+  const files = [...list].filter((f) => f.type.startsWith('image/'));
+  const errs = [];
+  for (const f of files) {
+    if (st.photos.length >= MAXP) { errs.push(`Only ${MAXP} photos fit on the page.`); break; }
+    try { st.photos.push(await prep(f)); } catch { errs.push(`Could not read ${f.name}.`); }
+  }
+  if (st.dateAuto && st.photos[0]) { $('#date').value = st.photos[0].when; $('#datehint').textContent = `From the first photo's ${st.photos[0].src}. Change it if needed.`; }
+  showMsg(errs); renderPhotos(); renderFname(); reset();
+}
+$('#photos').addEventListener('change', (e) => { if (e.target.id === 'files') addFiles(e.target.files); });
+$('#photos').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-rm]'); if (!b) return;
+  st.photos.splice(+b.dataset.rm, 1); renderPhotos(); reset();
+});
+
+// ---------- events ----------
+$('#q').addEventListener('input', renderGroups);
+$('#groups').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-g]'); if (!b) return;
+  st.gid = b.dataset.g; st.hl.clear();
+  const g = st.groups.find((x) => x.n === st.gid);
+  if (g.ids.length === 1) st.hl.add(g.ids[0]);
+  if (!st.titleTouched) $('#title').value = g.act;
+  renderGroups(); renderSubs(); renderFname(); reset();
+});
+$('#subcard').addEventListener('change', (e) => {
+  const c = e.target.closest('input[data-id]'); if (!c) return;
+  c.checked ? st.hl.add(c.dataset.id) : st.hl.delete(c.dataset.id);
+  if (c.checked && !st.titleTouched) $('#title').value = one(st.rows[c.dataset.id].B);
+  renderSubs(); renderFname(); reset();
+});
+$('#title').addEventListener('input', () => { st.titleTouched = true; renderFname(); reset(); });
+$('#label').addEventListener('input', () => { renderFname(); reset(); });
+$('#date').addEventListener('input', () => { st.dateAuto = false; $('#datehint').textContent = 'Date set by hand.'; renderFname(); reset(); });
+
+function showMsg(list) {
+  const m = $('#msg');
+  if (!list.length) { m.hidden = true; return; }
+  m.innerHTML = list.length === 1 ? esc(list[0]) : 'Before creating the report:<ul>' + list.map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>';
+  m.hidden = false;
+}
+
+// ---------- build ----------
+$('#make').addEventListener('click', async () => {
+  const g = st.groups.find((x) => x.n === st.gid);
+  const errs = [];
+  if (!$('#date').value) errs.push('Pick the date of inspection.');
+  if (!st.photos.length) errs.push('Add at least one toolbox talk photo.');
+  if (!g) errs.push('Choose the RA S/n.');
+  else if (!g.ids.some((i) => st.hl.has(i))) errs.push('Tick the sub-item you inspected.');
+  if (!one($('#title').value)) errs.push('Enter the title of the risk assessment.');
+  if (!window.RACompliance) errs.push('The report builder did not load. Reload the page.');
+  showMsg(errs); if (errs.length) return;
+  const btn = $('#make'); btn.disabled = true; btn.textContent = 'Creating report…';
+  try {
+    const doc = RACompliance.build({
+      header: st.header, rows: st.rows, items: g.ids, date: dmy($('#date').value), title: one($('#title').value),
+      highlight: g.ids.filter((i) => st.hl.has(i)), photos: st.photos.map((p) => ({ data: p.data, w: p.w, h: p.h })),
+    });
+    const blob = await RACompliance.Packer.toBlob(doc);
+    const name = fileName();
+    const file = new File([blob], name, { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    out = { blob, name, file, url: URL.createObjectURL(blob) };
+    $('#doneTxt').textContent = `${name}, ${(blob.size / 1048576).toFixed(1)} MB.`;
+    $('#share').hidden = !!downloads || !(navigator.canShare && navigator.canShare({ files: [file] }));
+    $('#done').hidden = false;
+    $('#done').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } catch (e) { showMsg(['Could not create the report: ' + (e && e.message || e)]); }
+  finally { btn.disabled = false; btn.textContent = 'Create Word report'; }
+});
+$('#share').addEventListener('click', async () => {
+  if (!out) return;
+  try { await navigator.share({ files: [out.file], title: out.name }); }
+  catch (e) { if (e.name !== 'AbortError') showMsg(['Sharing did not work here. Use Download instead.']); }
+});
+$('#dl').addEventListener('click', async () => {
+  if (!out) return;
+  if (downloads) {
+    try { await downloads.save({ filename: out.name, data: out.blob }); return; }
+    catch (e) { if (e && e.code === 'declined') return; }
+  }
+  const a = document.createElement('a'); a.href = out.url; a.download = out.name;
+  document.body.appendChild(a); a.click(); a.remove();
+});
+$('#newReport').addEventListener('click', () => {
+  st.photos = []; st.gid = null; st.hl.clear(); st.titleTouched = false; st.dateAuto = true;
+  $('#date').value = ''; $('#title').value = ''; $('#label').value = ''; $('#q').value = '';
+  $('#datehint').textContent = 'Fills in from the first photo. Change it if needed.';
+  reset(); showMsg([]); renderPhotos(); renderGroups(); renderSubs(); renderFname();
+  window.scrollTo(0, 0);
+});
+
+renderPhotos(); renderFname();
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.claude) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+})();
+</script>
+</body>
+</html>

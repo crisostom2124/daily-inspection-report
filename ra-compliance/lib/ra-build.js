@@ -268,6 +268,6 @@ function build(opts) {
     sections: [form71(S), raExtract(S), photoPage(S), form38(S)],
   });
 }
-const api = { build, Packer };
+const api = { build, Packer, LOGO_B64 };
 if (typeof module !== 'undefined') module.exports = api; else root.RACompliance = api;
 })(this);

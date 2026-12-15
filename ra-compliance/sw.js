@@ -1,4 +1,4 @@
-const CACHE = 'rac-v2';
+const CACHE = 'rac-v3';
 const FILES = ['./', 'index.html', 'hdr.png', 'lib/docx-9.7.1.iife.js', 'lib/ra-build.js', 'data/ra-rev15.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
